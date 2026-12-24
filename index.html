@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>B2 yo‘li: Multilevel 2027</title><meta name="claude:search" content="An English exam study website in Uzbek for the CEFR Multilevel test. It has a study calendar, grammar lessons, vocabulary cards, reading, listening, writing and speaking practice, mock tests and an error bank. Dark green design with serif headings."><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b2b1f;--card:#12392a;--ink:#f3efe2;--mut:#b4c6b9;--ac:#dcbc72;--ok:#8fe0ae;--no:#ffab9e;--ln:#2a5742;--on:#14261c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dark{--bg:#eaf1ea;--card:#fbfdf9;--ink:#123224;--mut:#4e6a5a;--ac:#1f6a48;--ok:#137a4b;--no:#b3261e;--ln:#c9dacd;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;margin:.2em 0 .5em}
+h1{font-size:clamp(2.6rem,10vw,4.6rem);font-weight:600;color:var(--ac)}h2{font-size:2rem}h3{font-size:1.55rem}
+header{text-align:center;padding:26px 16px 10px}.brand{font-size:2.1rem;font-weight:700;margin:0;color:var(--ac)}header p{margin:0;color:var(--mut)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;background:var(--bg);border-block:1px solid var(--ln);justify-content:safe center}
+nav button{border:0;background:none;border-radius:99px}
+main{max-width:860px;margin:auto;padding:14px}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:8px 16px;max-width:100%}
+textarea{width:100%;min-height:190px;border-radius:14px}input[type=radio],input[type=checkbox]{accent-color:var(--ac)}
+button{cursor:pointer;white-space:nowrap}button:hover{border-color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.on,nav button.on,section>button{background:var(--ac);color:var(--on);font-weight:700}
+section,details{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:22px;margin:18px 0;overflow-x:auto}
+section:has(h1){background:none;border:0;border-bottom:1px solid var(--ac);border-radius:0;text-align:center;padding:24px 8px 34px}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac);transition:width .5s}
+.q{border-top:1px solid var(--ln);padding:12px 0}.q label{display:block}.ok{color:var(--ok)}.no{color:var(--no)}.mut{color:var(--mut)}
+mark{background:#f0d58c;color:#14261c}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}table{width:100%;border-collapse:collapse}td{border:1px solid var(--ln);padding:8px;vertical-align:top}
+footer{text-align:center;color:var(--mut);padding:24px}
+</style></head><body><header><p class="brand">B2 yo‘li</p><p>Multilevel imtihoniga har kuni bir qadam</p></header><nav id="nav"></nav><main id="app"></main><footer>Maqsad: 17-aprel 2027, B2</footer>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+let S={done:{},res:[],err:{},voc:{},txt:{},dark:false};
+try{Object.assign(S,JSON.parse(localStorage.b2||'{}'))}catch(e){}
+const save=()=>{try{localStorage.b2=JSON.stringify(S)}catch(e){}};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date()),add=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
+const START='2026-12-25',EXAM='2027-04-17',GAP=[1,3,7,14,30];
+const rows=s=>s.trim().split('\n').map(r=>r.split('~'));
+
+/* Kalendar */
+const P=[
+['A2 bo‘shliqlari','2027-01-17','Present Simple/Continuous;Past Simple/Continuous;Future forms;Articles;Prepositions;Some/any, much/many;Countable/uncountable;Comparatives;Modal verbs;Sentence structure','daily life;education;travel;health'],
+['B1 mustahkamlash','2027-02-21','Present Perfect;Past Perfect;Present Perfect Continuous;Conditionals 0, 1, 2;Passive voice;Reported speech;Relative clauses;Gerunds/infinitives;Phrasal verbs;Word formation;Linking words','technology;environment;work;media;transport'],
+['B2 rivojlantirish','2027-03-28','Future Perfect;Third conditional;Mixed conditionals;Modal deduction;Advanced passive;Inversion;Participle clauses;Complex sentences;Collocations;Paraphrasing;Formal/informal register;Argumentation','society;science;culture;economy;environment'],
+['Imtihon intensivi','2027-04-10','Xatolar banki;Aralash grammatika;Paraphrasing;Inversion va conditionals;Reported speech va relatives','technology;society;education;health'],
+['Oxirgi hafta: yengil takrorlash','2027-04-16','Xatolar daftari;Vocabulary takrori','xatolar banki so‘zlari']];
+const LS=['gap filling: specific details','multiple choice: main idea','matching: speakers’ opinions','inference va distractors'],RD=['skimming: matching headings','True/False/Not Given','multiple choice: writer’s attitude','inference va paraphrasing','gap filling: scanning'],WR=['Task 1.1 norasmiy email (50 so‘z)','Task 1.2 rasmiy email (120–150)','Part 2 blog/forum (180–200)','Introduction va body paragraph','Xatolarni qayta yozish'],SP=['Part 1.1 shaxsiy savollar','Part 1.2 ikki rasm','Part 2 uzun javob','Part 3 for/against'];
+const CAL=[];{let ph=0,n=0;for(let d=START;d<=EXAM;d=add(d,1)){
+ while(ph<4&&d>P[ph][1])ph++;const p=P[ph],sun=new Date(d).getUTCDay()==0,g=p[2].split(';'),t=p[3].split(';');
+ let type='';if(d==EXAM)type='IMTIHON kuni: yengil ko‘z yugurtirish, erta borish';else if(sun)type=(['2027-01-31','2027-02-28','2027-03-28'].includes(d)?'OYLIK FULL MOCK (L45 R60 W60 S15 daq) + tahlil':d>'2027-04-10'?'Yengil mock va dam':'Haftalik mini mock + xatolar banki (90 daq)');
+ CAL.push({d,ph,type,g:g[n%g.length],v:t[n%t.length],l:LS[n%4],r:RD[n%5],w:WR[n%5],s:SP[n%4]});if(!type)n++}}
+const KEYS=['Grammar','Listening','Reading','Writing','Vocabulary','Speaking'];
+const BASE={Grammar:53,Vocabulary:58,Reading:56,Listening:50};
+function score(k){const r=S.res.filter(x=>x.k==k).slice(-5);return r.length?Math.round(r.reduce((a,x)=>a+x.p,0)/r.length):BASE[k]}
+const weakest=()=>Object.keys(BASE).sort((a,b)=>score(a)-score(b))[0];
+function plan(c){if(c.type)return[['Nazorat',c.type,c.d==EXAM?0:c.ph==4?60:90]];
+ const light=c.ph==4,w=weakest(),strong=Object.keys(BASE).sort((a,b)=>score(b)-score(a))[0];
+ const m={Grammar:40,Listening:50,Reading:35,Writing:45,Vocabulary:45,Speaking:25};m[w]+=10;m[strong]-=10;
+ const tx={Grammar:c.g+' (oson → B1 → B2, mini quiz)',Listening:c.l,Reading:c.r,Writing:c.w,Vocabulary:c.v+': 10–15 so‘z + 1/3/7/14/30 takror',Speaking:c.s+', yozib tinglash'};
+ return KEYS.map(k=>[k,tx[k],light?Math.round(m[k]/2):m[k]])}
+
+/* Kontent. Yangi modul: G['sana']={...} */
+const G={};
+const lesson=(d,t,uz,tl,ex,q)=>G[d]={t,uz,tl,ex,q:rows(q)};
+lesson('2026-12-25','Present Simple va Continuous','<b>Simple</b>: odat, doimiy holat. <b>Continuous</b>: ayni paytda yoki vaqtincha. know, like, want odatda Continuous bo‘lmaydi.<br>Simple: + She works / − She doesn’t work / ? Does she work?<br>Continuous: am/is/are + V-ing / − isn’t working / ? Is she working?<br>Xato: I am knowing → I know.','odat ●──●──●──● | hozir ──[~~~~]──','I study every day. (Har kuni o‘qiyman.)<br>I am studying now. (Hozir o‘qiyapman.)',`
+Easy: She ___ to school every day.~go|goes|is go~goes~He/she/it + V-s.
+Easy: Look! It ___ .~rains|is raining|rain~is raining~Look! — ayni payt.
+B1: I ___ what you mean. (know)~~know~know — holat fe’li.
+B1: He usually drives, but today he ___ . (walk)~~is walking|'s walking~Bugungi vaqtincha holat.
+B2: She ___ always ___ my things! It’s so annoying.~is / taking|does / take|has / take~is / taking~always + Continuous: norozilik.`);
+lesson('2026-12-26','Past Simple va Continuous','<b>Past Simple</b>: tugagan harakat (V2). <b>Past Continuous</b>: o‘sha paytda davom etayotgan fon (was/were + V-ing).<br>+ I slept / − I didn’t sleep / ? Did you sleep?<br>Xato: Did you went? → Did you go?','──[was reading~~~✕ phone rang~~]── hozir','I was reading when you called. (Qo‘ng‘iroq qilganingizda o‘qiyotgandim.)',`
+Easy: I ___ him yesterday.~see|saw|was seeing~saw~yesterday — tugagan vaqt.
+Easy: Did you ___ the film?~watched|watch|watching~watch~did dan keyin V1.
+B1: While we ___ dinner, the lights went out.~had|were having|have~were having~Davom etayotgan fon.
+B1: She ___ (not/come) to class last Monday.~~didn't come|did not come~didn’t + V1.
+B2: When I arrived, they ___ the room, so it was still messy.~painted|were painting|paint~were painting~Kelganimda jarayon davom etayotgan edi.`);
+lesson('2026-12-28','Future forms','<b>will</b>: shu zahoti qaror, taxmin. <b>going to</b>: niyat, ko‘rinib turgan dalil. <b>Present Continuous</b>: kelishilgan reja.<br>− won’t / isn’t going to. ? Will you…? Are you going to…?<br>If/when dan keyin will ishlatilmaydi.','qaror (will) → niyat (going to) → kelishuv (am meeting)','We are meeting at six. (Soat oltida uchrashamiz, kelishilgan.)',`
+Easy: The phone is ringing. I ___ it.~will answer|am answering|answer~will answer~Shu zahoti qaror.
+Easy: Look at those clouds! It ___ rain.~will|is going to|does~is going to~Ko‘rinib turgan dalil.
+B1: If it rains tomorrow, we ___ at home.~would stay|will stay|stayed~will stay~First conditional (diagnostikadagi xato).
+B1: I’ll text you when I ___ home.~will get|get|got~get~when dan keyin Present.
+B2: By next June, I ___ my degree. (finish)~~will have finished~Kelajakdagi muddatgacha tugaydi.`);
+lesson('2026-12-29','Articles','<b>a/an</b>: birinchi marta, bittalik sanaladigan ot. <b>the</b>: qaysi biri ma’lum. <b>—</b>: umumiy ma’nodagi ko‘plik va sanalmaydigan ot.<br>a/an tovushga qarab: an hour, a university.','a cat (bitta) → the cat (o‘sha) | cats (umuman)','I saw a dog. The dog was huge. (It ko‘rdim. O‘sha it juda katta edi.)',`
+Easy: She is ___ engineer.~a|an|the~an~Unli tovush.
+Easy: I went to ___ beach last weekend.~a|the|—~the~go to the beach.
+B1: ___ water is essential for life.~A|The|—~—~Umumiy ma’no.
+B1: He waited for ___ hour.~a|an|the~an~h talaffuz qilinmaydi.
+B2: ___ more you read, ___ better you write.~The / the|A / a|— / the~The / the~the + comparative, the + comparative.`);
+lesson('2026-12-30','Prepositions','Vaqt: <b>at</b> 5 o’clock, <b>on</b> Monday, <b>in</b> May. Joy: at (nuqta), on (sirt/ko‘cha), in (ichida). Birikmalar: depend on, interested in, good at.','at ● | on ▬ | in ▢','Let’s meet on Amir Temur Street at Samiyak restaurant.',`
+Easy: See you ___ Saturday.~at|on|in~on~Kunlar bilan on.
+Easy: We live ___ Tashkent.~at|on|in~in~Shahar ichida.
+B1: She is good ___ maths.~in|at|on~at~good at.
+B1: It depends ___ the weather.~of|on|from~on~depend on.
+B2: He was accused ___ cheating.~for|of|with~of~accuse of + V-ing.`);
+lesson('2026-12-31','Some/any, much/many','<b>some</b>: tasdiq, taklif/iltimos. <b>any</b>: inkor va savol. <b>many</b> + sanaladigan, <b>much</b> + sanalmaydigan.<br>Xato: There isn’t some milk → There isn’t any milk.','+ some | − any | ? any','Would you like some tea? (Choy ichasizmi?)',`
+Easy: There isn’t ___ bread.~some|any|no~any~Inkorda any.
+Easy: How ___ students are there?~much|many|any~many~Sanaladigan.
+B1: Would you like ___ coffee?~any|some|many~some~Taklif.
+B1: We don’t have ___ time.~much|many|a few~much~time sanalmaydi.
+B2: ___ people know this, so it is almost a secret.~Few|A few|Little~Few~few = deyarli yo‘q.`);
+const DIAG=rows(`
+There isn’t ___ milk.~some|any|no~any~Inkorda any.~Grammar
+If it rains tomorrow, we ___ at home.~would stay|will stay|stayed~will stay~If + Present, will.~Grammar
+That’s the man ___ car was stolen.~who|whose|which~whose~Egalik: whose.~Grammar
+He denied ___ the money.~to take|taking|take~taking~deny + V-ing.~Grammar
+Hardly ___ home when it began to rain.~I had got|had I got|I got~had I got~Inversion.~Grammar
+She asked me where ___ .~am I living|I was living|was I living~I was living~Reported question: darak tartibi.~Grammar
+No sooner had we sat down ___ the bell rang.~when|than|then~than~No sooner … than.~Grammar
+Can you ___ me your pen?~borrow|lend~lend~lend = berib turmoq; borrow = olib turmoq.~Vocabulary
+Noise can ___ your sleep.~affect|effect~affect~affect fe’l, effect ot.~Vocabulary
+“Reluctant” means ___ .~eager|unwilling|unable~unwilling~Istamay.~Vocabulary
+The opposite of “conclusive” evidence is ___ .~inconclusive|convincing|decisive~inconclusive~Hal qilmaydigan.~Vocabulary
+We’ve run out ___ time.~from|of|off~of~run out of.~Vocabulary
+The new law had a strong ___ . (effective → noun)~~effect|effectiveness~Word formation: ot kerak.~Vocabulary`);
+const V={'Education va daily life':rows(`
+curriculum~o‘quv dasturi~/kəˈrɪkjələm/~The curriculum includes coding.~syllabus~design a curriculum~curricular~B2
+reluctant~istamayotgan~/rɪˈlʌktənt/~He was reluctant to speak.~unwilling~reluctant to admit~reluctance~B2
+affect~ta’sir qilmoq~/əˈfekt/~Stress affects memory.~influence~badly affect~effect, effective~B1
+acquire~egallamoq~/əˈkwaɪə/~Children acquire language fast.~gain~acquire skills~acquisition~B2
+assignment~topshiriq~/əˈsaɪnmənt/~I submitted my assignment.~task~hand in an assignment~assign~B1
+tuition~o‘qitish, to‘lov~/tjuˈɪʃn/~Tuition fees are high.~teaching~tuition fees~tutor~B2
+attend~qatnashmoq~/əˈtend/~I attend evening classes.~go to~attend a lecture~attendance~B1
+commute~qatnash~/kəˈmjuːt/~My commute takes an hour.~journey~daily commute~commuter~B2
+household~xonadon~/ˈhaʊshəʊld/~Household chores take time.~home~household chores~house~B2
+improve~yaxshilamoq~/ɪmˈpruːv/~Reading improves vocabulary.~enhance~greatly improve~improvement~B1
+thorough~puxta~/ˈθʌrə/~We need thorough revision.~careful~thorough research~thoroughly~B2
+deadline~muddat~/ˈdedlaɪn/~I met the deadline.~due date~meet a deadline~—~B1`)};
+const READ={t:`A2. Dilnoza studies at home three evenings a week. She likes it because she does not have to take the bus.
+B1. Many learners believe that online courses are easy. In fact, without a fixed timetable, a large number of them fall behind. Those who plan their week usually finish.
+B2. Universities are unlikely to disappear. A video can deliver a lecture to thousands, yet it cannot easily replace a heated seminar. The writer of a recent survey, for instance, found that students missed arguing face to face more than they missed the library.`,
+q:rows(`
+Why does Dilnoza like studying at home?~It is cheaper|She avoids travelling|She has friends there~She avoids travelling~bus → travelling.~~does not have to take the bus
+Online courses are always cheaper than university.~True|False|Not Given~Not Given~Narx aytilmagan.~~
+Many online learners fall behind.~True|False|Not Given~True~a large number = many.~~a large number of them fall behind
+The writer thinks universities will soon close.~True|False|Not Given~False~unlikely to disappear.~~unlikely to disappear
+Why is the survey mentioned?~to praise libraries|to support the value of live discussion|to criticise students~to support the value of live discussion~Misol maqsadi.~~missed arguing face to face
+Choose a heading for B1.~Easy success|The need for planning|Expensive courses~The need for planning~Asosiy g‘oya.~~Those who plan their week usually finish`)};
+const LIS={t:`Anna: Shall we take the train to the museum on Saturday?
+Ben: I was going to, but there are repairs this weekend. The bus is slower, but it stops right outside.
+Anna: Fine. Let's meet at half past nine. No, wait, my class ends at half past nine, so make it ten.
+Ben: Ten it is. Tickets are twelve dollars, but students pay eight.
+Anna: Honestly, I'd rather see the science hall than the paintings.`,
+q:rows(`
+How will they travel?~train|bus|car~bus~Train — chalg‘ituvchi.
+When will they meet?~9:30|10:00|12:00~10:00~Anna vaqtni o‘zgartirdi.
+A student ticket costs $___ .~~8|eight~12 — kattalar uchun.
+Match: Anna’s preference~science|paintings|trains~science~I’d rather.
+Why not the train?~It is expensive|Because of repairs|It is full~Because of repairs~repairs this weekend.`)};
+
+/* Savollar dvigateli */
+const norm=s=>(s||'').toLowerCase().replace(/’/g,"'").replace(/[.!?]/g,'').trim();
+function quiz(box,qs,kind,after){
+ box.innerHTML=qs.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>${q[1]?q[1].split('|').map(o=>`<label><input type="radio" name="${kind}${i}" value="${o}"> ${o}</label>`).join(''):'<br><input type="text" autocomplete="off">'}<div></div></div>`).join('')+'<button>Javoblarni tekshirish</button> <b></b>';
+ const btn=box.querySelector('button');btn.onclick=()=>{let n=0;
+  box.querySelectorAll('.q').forEach((el,i)=>{const q=qs[i],x=el.querySelector('input:checked')||el.querySelector('input[type=text]'),ok=q[2].split('|').some(a=>norm(a)==norm(x&&x.value));
+   n+=ok;el.lastElementChild.className=ok?'ok':'no';el.lastElementChild.textContent=(ok?'✓ To‘g‘ri. ':'✗ To‘g‘ri javob: '+q[2].split('|')[0]+'. ')+q[3];
+   const id=q[0];if(!ok)S.err[id]={q:q.slice(0,4),box:0,due:add(today(),1),k:q[4]||kind};
+   else if(S.err[id]&&S.err[id].due<=today()){const e=S.err[id];e.box++;if(e.box>=5)delete S.err[id];else e.due=add(today(),GAP[e.box])}});
+  const p=Math.round(n/qs.length*100);S.res.push({d:today(),k:kind,p});save();btn.disabled=true;btn.nextElementSibling.textContent=`${n}/${qs.length} (${p}%). Bu mashq foizi, rasmiy Rasch bali emas.`;after&&after()}}
+let T;function timer(sec,el,end){clearInterval(T);const stop=Date.now()+sec*1000;T=setInterval(()=>{const s=Math.max(0,Math.round((stop-Date.now())/1000));el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(T);end&&end()}},250)}
+const sec=h=>{const s=document.createElement('section');s.innerHTML=h;app.append(s);return s};
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+function tasks(c){const s=sec(`<h3>${c.d}: ${P[c.ph][0]}</h3>`+plan(c).map(([k,t,m])=>`<label class="q" style="display:block"><input type="checkbox" data-id="${c.d}|${k}" data-m="${m}" ${S.done[c.d+'|'+k]?'checked':''}> <b>${k}, ${m} daq.</b> ${t}</label>`).join(''));
+ s.onchange=e=>{const x=e.target;if(x.checked)S.done[x.dataset.id]=+x.dataset.m;else delete S.done[x.dataset.id];save();go(cur)}}
+const hours=f=>(Object.entries(S.done).filter(([k])=>f(k.split('|')[0])).reduce((a,[,m])=>a+m,0)/60).toFixed(1);
+
+/* Sahifalar */
+const V_={
+Dashboard(){const t=today(),c=CAL.find(x=>x.d==t)||CAL[0],left=Math.max(0,Math.round((Date.parse(EXAM)-Date.parse(t))/864e5)),pl=plan(c),dn=pl.filter(x=>S.done[c.d+'|'+x[0]]).length,wk=CAL.filter(x=>x.d>=c.d).slice(0,7),wd=wk.flatMap(x=>plan(x).map(y=>x.d+'|'+y[0])),m=S.res.filter(x=>x.k=='Mock').pop();
+ sec(`<h1>Imtihongacha ${left} kun</h1><p>Maqsad: B2, 60+ (${EXAM})</p>Bugungi progress ${dn}/${pl.length}${bar(dn/pl.length*100)}7 kunlik progress${bar(wd.filter(k=>S.done[k]).length/wd.length*100)}<p>O‘qilgan: jami ${hours(()=>1)} soat, so‘nggi 7 kunda ${hours(d=>d>add(t,-7))} soat. Bajarilgan vazifalar: ${Object.keys(S.done).length}. Oxirgi mock: ${m?m.p+'%':'hali yo‘q'}.</p><button onclick="go('Dars')">Bugungi darsni boshlash</button>`);
+ sec('<h3>Ko‘nikmalar (diagnostika, keyin oxirgi 5 natija)</h3>'+Object.keys(BASE).map(k=>`${k}: ${score(k)}%${bar(score(k))}`).join('')+`<p>Writing: namunalar tahlil qilingan, ball qo‘yilmagan. Speaking: tekshirilmagan.<br>Eng zaif: <b>${weakest()}</b> (bugun unga +10 daqiqa).</p><details><summary>Diagnostika (A2 / B1 / B2)</summary>Grammar 3/4, 3/5, 2/6<br>Vocabulary 3/4, 4/4, 0/4<br>Reading 3/3, 1/3, 1/3<br>Listening 2/2, 1/3, 1/3</details><p class="mut">Kichik test natijasi: rasmiy daraja emas.</p>`);
+ tasks(c);sec('<h3>Haftalik kalendar</h3>'+wk.map(x=>`<p><b>${x.d}</b> ${x.type||x.g+', '+x.v}</p>`).join(''))},
+Kalendar(){const s=sec('<h3>Sanani tanlang</h3>');P.forEach((p,i)=>{const d=document.createElement('details');d.innerHTML=`<summary>${p[0]} (${p[1]} gacha)</summary>`+CAL.filter(c=>c.ph==i).map(c=>`<p><button data-d="${c.d}">${c.d}</button> ${c.type||c.g+' | '+c.v}</p>`).join('');s.append(d)});const o=sec('');s.onclick=e=>{const d=e.target.dataset.d;if(!d)return;const c=CAL.find(x=>x.d==d);o.innerHTML=`<h3>${d}</h3>`+plan(c).map(([k,t,m])=>`<p><b>${k} (${m} daq.)</b> ${t}</p>`).join('');o.scrollIntoView()}},
+Dars(){const keys=Object.keys(G),s=sec(`<select>${keys.map(k=>`<option value="${k}">${k}: ${G[k].t}</option>`).join('')}</select><div></div>`),sel=s.querySelector('select');
+ sel.value=G[today()]?today():keys[0];const draw=()=>{const l=G[sel.value],b=s.lastElementChild;b.innerHTML=`<h2>${l.t}</h2><p>${l.uz}</p><p><b>${l.tl}</b></p><p>${l.ex}</p><h3>Mashqlar va mini quiz</h3><div></div><p class="mut">Takrorlash: xatolar 1, 3, 7, 14, 30 kunda “Xatolar” bo‘limiga qaytadi.</p>`;quiz(b.querySelector('div'),l.q,'Grammar')};sel.onchange=draw;draw()},
+Vocabulary(){for(const [name,list] of Object.entries(V)){const s=sec(`<h3>${name}</h3><div></div>`),b=s.lastElementChild;let i=0;
+ const draw=(open)=>{const due=list.filter(w=>!S.voc[w[0]]||S.voc[w[0]].due<=today());if(!due.length){b.textContent='Bugungi kartochkalar tugadi.';return}const w=due[i%due.length];
+  b.innerHTML=`<p class="mut">${due.length} ta qoldi</p><h2>${w[0]} <small>${w[7]}</small></h2><p>${w[2]} <button>🔊</button></p>`+(open?`<p><b>${w[1]}</b><br>${w[3]}<br>Synonym: ${w[4]}<br>Collocation: ${w[5]}<br>Word family: ${w[6]}</p><button>Bildim</button> <button>Bilmadim</button>`:'<button>Ochish</button>');
+  const x=b.querySelectorAll('button');x[0].onclick=()=>say(w[0]);if(!open)x[1].onclick=()=>draw(true);else{const mark=ok=>{const v=S.voc[w[0]]||{n:0},n=ok?v.n+1:0;S.voc[w[0]]={n,due:add(today(),ok?GAP[Math.min(n-1,4)]:1)};save();draw()};x[1].onclick=()=>mark(1);x[2].onclick=()=>mark(0)}};draw()}},
+Reading(){const s=sec(`<div class="row"><button>Timer 10 daqiqa</button><b></b></div><p style="white-space:pre-line">${READ.t}</p><div></div>`),p=s.querySelector('p'),b=s.querySelector('button');b.onclick=()=>timer(600,b.nextElementSibling);
+ quiz(s.lastElementChild,READ.q,'Reading',()=>{let h=READ.t;READ.q.forEach(q=>{if(q[5])h=h.replace(q[5],'<mark>$&</mark>')});p.innerHTML=h});sec('<b>Yangi so‘zlar:</b> fall behind (ortda qolmoq), fixed timetable (qat’iy jadval), heated (qizg‘in), deliver a lecture (ma’ruza o‘qimoq).')},
+Listening(){const s=sec(`<p class="mut">Sintetik ovoz haqiqiy imtihon audiosi emas.</p><div class="row"><select id="rt"><option value=".8">Sekin</option><option value="1" selected>Oddiy</option><option value="1.2">Tez</option></select><select id="vc"></select><button id="pl">2 marta eshitish</button><button id="st">To‘xtatish</button></div><div></div><details><summary>Audio ishlamasa: transcript bilan mashq</summary><p style="white-space:pre-line">${LIS.t}</p></details>`);
+ const fill=()=>{if(!window.speechSynthesis)return;const e=$('#vc');if(e)e.innerHTML=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en')).map(v=>`<option>${v.name}</option>`).join('')};fill();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=fill;
+ $('#pl').onclick=()=>{hush();for(let i=0;i<2;i++)LIS.t.split('\n').forEach(l=>say(l.replace(/^\w+: /,''),+$('#rt').value,$('#vc').value,true))};$('#st').onclick=hush;
+ quiz(s.querySelector('div:not(.row)'),LIS.q,'Listening',()=>s.querySelector('details').open=true)},
+Writing(){sec(`<h3>Diagnostika: xato → to‘g‘ri → sabab</h3><table>${rows(`
+Dear,Tom.~Dear Tom,~Salomlashuvdan keyin vergul.
+my best friend tom~my best friend, Tom~Ism bosh harfda.
+I went to beach~I went to the beach~the beach.
+was colled~called~Imlo; “which is called”.
+You have a time next Satuday.~Are you free next Saturday?~Savol tartibi, imlo.
+We are meeting Amir Temur street~We are meeting on Amir Temur Street~on kerak.
+online education change~online education is changing~Uchinchi shaxs birlik.
+Governments has a solution this viewpoint.~Not everyone shares this view.~has/have mosligi va ma’no.
+I disagree this viewpoint~I disagree with this view~disagree with.
+students are improve~students improve~are + V1 bo‘lmaydi.
+students having a online education too good improve~online students can improve more~an online; too good noto‘g‘ri.`).map(r=>`<tr><td class="no">${r[0]}</td><td class="ok">${r[1]}<br><small class="mut">${r[2]}</small></td></tr>`).join('')}</table>
+<details><summary>Task 1: tuzatilgan / B1 / B2</summary><p><b>Tuzatilgan:</b> Dear Tom, hello, my best friend! I went to the beach called San Andress Column Beach last weekend. Are you free next Saturday? We will go to the cinema and a restaurant. We are meeting on Amir Temur Street (at Samiyak restaurant).</p><p><b>B1:</b> Hi Tom, last weekend I went to a lovely beach, and I really enjoyed it. Are you free next Saturday? We could have dinner at Samiyak and then see a film. Let me know!</p><p><b>B2:</b> Hi Tom, you won’t believe how beautiful the beach I visited last weekend was! I’m dying to tell you all about it. Fancy meeting at Samiyak on Amir Temur Street next Saturday? We could catch a film afterwards.</p></details>
+<details><summary>Task 2: tuzatilgan / B1 / B2 va tuzilish</summary><p><b>Tuzatilgan:</b> Some people think that online education is changing traditional universities. Not everyone agrees, and I disagree with this view. Firstly, students can improve themselves through online education.</p><p><b>B1:</b> Online courses are popular, but I do not think they will replace universities. Firstly, students need direct contact with teachers. For example, they can ask questions immediately.</p><p><b>B2:</b> Although online learning is reshaping higher education, I doubt it will make universities obsolete. Their main strength lies in live interaction. In a seminar, for instance, students have to defend their ideas on the spot.</p><p>Introduction (mavzu + fikr) → Body 1, 2 (topic sentence, explanation, example) → Conclusion.<br>Linking: however, moreover, as a result, for instance, on balance.</p></details>`);
+ const s=sec(`<h3>Mustaqil yozish</h3><select><option value="1.1">1.1: Friend invites you to a concert. Reply (≈50 words)</option><option value="1.2">1.2: Ask a library manager to extend opening hours (120–150)</option><option value="2">2: Forum post: Should schools ban phones? (180–200)</option></select><p></p><textarea></textarea><div class="row"><b class="wc"></b><button>Timer</button><b></b><button>AI uchun nusxalash</button><button>Namuna</button></div><p class="mut"></p><p>${['Vazifaning barcha bandlari bajarildi','Register mos','Paragraflar va linking words bor','So‘z va grammatika xilma-xil','Zamon, article, imlo tekshirildi'].map(x=>`<label style="display:block"><input type="checkbox"> ${x}</label>`).join('')}</p><p class="mut">Useful: I am writing to… / I would be grateful if… / From my point of view… / That said,…</p>`);
+ const sel=s.querySelector('select'),ta=s.querySelector('textarea'),[tm,cp,md]=s.querySelectorAll('button'),out=s.querySelector('p.mut'),
+ M={'1.1':['B1: Hi Sam, thanks for inviting me! I’d love to come. What time does it start? Shall we meet outside?','B2: Hi Sam, count me in! I’ve been dying to hear them live. How about grabbing a bite beforehand?'],'1.2':['B1: Dear Sir or Madam, I am writing to ask about the library hours…','B2: Dear Sir or Madam, I am writing to request that the library’s opening hours be extended. At present it closes at 6 p.m., which leaves students and employees little opportunity to use it. Many of us finish classes or work late and have no quiet place to study at home. Would it be possible to keep the reading room open until 9 p.m. on weekdays? Even a trial period of one month would show how much demand there is. This would also make the library a far more valuable place for our community, especially during the busy exam season. I would be happy to help collect signatures from other members. I look forward to hearing from you. Yours faithfully, A. Karimov'],'2':['B1 reja: Phones distract students. However, they help with research. Schools should limit them in lessons.','B2 reja: While a total ban sounds appealing, it overlooks how useful phones can be. A better option is to restrict them during lessons and teach responsible use.']};
+ const load=()=>{ta.value=S.txt[sel.value]||'';out.textContent='';count()},count=()=>s.querySelector('.wc').textContent=(ta.value.trim().match(/\S+/g)||[]).length+' so‘z';
+ ta.oninput=()=>{S.txt[sel.value]=ta.value;save();count()};sel.onchange=load;load();
+ tm.onclick=()=>timer(sel.value=='2'?2100:sel.value=='1.2'?1080:420,tm.nextElementSibling);
+ md.onclick=()=>out.textContent=ta.value.trim()?M[sel.value].join('\n\n'):'Avval o‘zingiz yozing.';out.style.whiteSpace='pre-line';
+ cp.onclick=()=>copy(`Act as a CEFR Multilevel writing coach. Do not claim an official score. Check task achievement, coherence, vocabulary, grammar, register, spelling. List each error → correction → reason (in Uzbek).\nTask: ${sel.selectedOptions[0].text}\nMy answer:\n${ta.value}`,cp)},
+Speaking(){const Q=rows(`
+1.1~Tell me about your family.|What do you do in your free time?|What was your favourite school subject?
+1.2~Compare: 🏫 a classroom lesson and 💻 studying online at home. Which helps more, and why?|Compare: 🚌 travelling by bus and 🚲 by bicycle. Which is better for a city?
+2~Describe a skill you learned. Why did you learn it? How did you feel? How is it useful?|Describe a place you visited. Who with? What did you do? Would you return?
+3~Cities should ban private cars. For: cleaner air, less traffic. Against: less freedom, weak public transport.|University should be free. For: equal access. Against: high cost to taxpayers.`);
+ const s=sec(`<select>${Q.map((q,i)=>`<option value="${i}">Part ${q[0]}</option>`).join('')}</select> <button>Yangi savol</button><h3></h3><div class="row"><button>Tayyorgarlik 1:00</button><button>Gapirish</button><b></b><button>Ovoz yozish</button></div><audio controls hidden></audio><p>Useful: From my perspective… / Whereas… / A major drawback is… / Having said that…</p><p>${['Fluency','Grammar','Vocabulary','Pronunciation','Coherence','Task response'].map(x=>`<label>${x} <select><option>—</option><option>zaif</option><option>o‘rtacha</option><option>yaxshi</option></select></label> `).join('')}</p><p class="mut">O‘zingizni baholash. Rasmiy ball emas.</p>`);
+ const sel=s.querySelector('select'),[nw,pr,sp,rec]=s.querySelectorAll('button'),h=s.querySelector('h3'),out=s.querySelector('.row b');let r;
+ const pick=()=>{const a=Q[sel.value][1].split('|');h.textContent=a[Math.random()*a.length|0]};sel.onchange=nw.onclick=pick;pick();pr.onclick=()=>timer(60,out);sp.onclick=()=>timer(sel.value<2?30+15*sel.value:120,out);
+ rec.onclick=async()=>{if(r&&r.state=='recording'){r.stop();rec.textContent='Ovoz yozish';return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[];r=new MediaRecorder(st);r.ondataavailable=e=>ch.push(e.data);r.onstop=()=>{const a=s.querySelector('audio');a.src=URL.createObjectURL(new Blob(ch,{type:r.mimeType}));a.hidden=false;st.getTracks().forEach(t=>t.stop())};r.start();rec.textContent='To‘xtatish'}catch(e){out.textContent='Mikrofon ochilmadi. Telefon diktofonidan foydalaning.'}}},
+Mock(){const s=sec(`<h3>Diagnostik / mini mock (grammar va vocabulary)</h3><div class="row"><button>Boshlash, 10 daqiqa</button><b></b></div><div></div><p>To‘liq mock uchun: Listening, Reading va Writing bo‘limlarini timer bilan ketma-ket bajaring.</p>`),b=s.querySelector('button'),box=s.querySelector('div:not(.row)');
+ b.onclick=()=>{quiz(box,DIAG,'Mock',()=>clearInterval(T));timer(600,b.nextElementSibling,()=>{const x=box.querySelector('button');if(x&&!x.disabled)x.click()})};
+ sec('<h3>Natijalar tarixi</h3>'+(S.res.slice(-20).reverse().map(x=>`<p>${x.d} ${x.k}: ${x.p}%</p>`).join('')||'Hali natija yo‘q.'))},
+Xatolar(){const all=Object.values(S.err),due=all.filter(e=>e.due<=today()),s=sec(`<h3>Xatolar banki: ${all.length}</h3><p>Bugun takrorlash: ${due.length}</p><button>Hammasini mashq qilish</button><div></div>`),box=s.lastElementChild;
+ const run=l=>l.length?quiz(box,l.map(e=>[...e.q,e.k]),'Review'):box.textContent='Hozircha takrorlanadigan xato yo‘q.';run(due);s.querySelector('button').onclick=()=>run(all)}};
+function say(t,rate,voice,queue){if(!window.speechSynthesis){app.prepend('Bu brauzerda audio yo‘q. Transcript bilan mashq qiling.');return}if(!queue)hush();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate||1;const v=speechSynthesis.getVoices().find(v=>v.name==voice);if(v)u.voice=v;speechSynthesis.speak(u)}
+function hush(){window.speechSynthesis&&speechSynthesis.cancel()}
+function copy(t,b){const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Nusxalandi'};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>b.textContent='Nusxalandi',fb):fb()}
+let cur='Dashboard';
+function go(n){cur=n;clearInterval(T);hush();app.innerHTML='';V_[n]();$('#nav').innerHTML=Object.keys(V_).map(k=>`<button class="${k==n?'on':''}" onclick="go('${k}')">${k}</button>`).join('')+'<button onclick="S.dark=!S.dark;save();theme()">◐</button>';const a=$('#nav .on');$('#nav').scrollLeft=a.offsetLeft-60}
+const theme=()=>document.documentElement.classList.toggle('dark',S.dark);theme();go(cur);
+</script></body></html>
